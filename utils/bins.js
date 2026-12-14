@@ -34,6 +34,11 @@ export function parseDay(iso) {
   return new Date(y, m - 1, d);
 }
 
+// Today's date in the UK as "YYYY-MM-DD", whatever time zone the server runs in.
+export function londonToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+}
+
 export function toIsoDay(date) {
   return format(date, "yyyy-MM-dd");
 }

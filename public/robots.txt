@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://louthb.in/sitemap.xml

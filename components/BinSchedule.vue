@@ -1,13 +1,13 @@
 <script setup>
 import { differenceInCalendarDays, format } from "date-fns";
 import binData, { greenWasteRenewBy } from "~/constants/binData.js";
-import { binTypes, buildIcs, parseDay, toIsoDay } from "~/utils/bins.js";
+import { binTypes, buildIcs, londonToday, parseDay } from "~/utils/bins.js";
 
-// "Today" is the server's date while rendering, then the visitor's own date once
-// the page is running in their browser, so a cached or prerendered page never goes stale.
-const today = useState("today", () => toIsoDay(new Date()));
+// "Today" in Louth, worked out when the page is rendered and again in the browser,
+// so a page served from the cache never shows yesterday's bins.
+const today = useState("today", londonToday);
 onMounted(() => {
-  today.value = toIsoDay(new Date());
+  today.value = londonToday();
 });
 const todayDate = computed(() => parseDay(today.value));
 
@@ -75,7 +75,7 @@ function addToCalendar() {
     <article>
       <header>
         <nav>
-          <strong>Louth Bin</strong>
+          <h1 class="brand">Louth Bin</h1>
           <button v-if="upcoming.length" type="button" @click="addToCalendar">
             <svg width="17" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <rect x="2" y="4" width="16" height="14" rx="1" />
@@ -87,16 +87,16 @@ function addToCalendar() {
 
         <div v-if="hero" class="hero">
           <div class="scribble">{{ hero.when }}</div>
-          <h1 :style="{ fontSize: hero.headlineSize }">
+          <h2 class="headline" :style="{ fontSize: hero.headlineSize }">
             <template v-for="(line, i) in hero.type.headline" :key="line"><br v-if="i" />{{ line }}</template>
-          </h1>
+          </h2>
           <b v-if="hero.type.headline.join(' ') !== hero.type.label">{{ hero.type.label }}</b>
           <b v-if="hero.also.length" class="also">+ {{ hero.also.join(" and ") }} too</b>
           <BigBin class="big" :colors="hero.type.big" />
         </div>
         <div v-else class="hero">
           <div class="scribble">Hmm…</div>
-          <h1>No dates</h1>
+          <h2 class="headline">No dates</h2>
           <b>The next council calendar isn't on here yet.</b>
         </div>
 
@@ -187,10 +187,11 @@ nav {
   height: 17cqw;
   border-bottom: 1.5px solid;
 }
-nav strong,
-h1 {
+.brand,
+.headline {
   font: 900 7.3cqw/1 Fraunces, Georgia, serif;
   letter-spacing: -0.035em;
+  margin: 0;
 }
 button {
   color: inherit;
@@ -216,7 +217,7 @@ button {
   transform: rotate(-5deg);
   width: fit-content;
 }
-h1 {
+.headline {
   position: relative;
   z-index: 1;
   font-size: 15.9cqw;

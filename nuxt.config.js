@@ -10,7 +10,12 @@ const ogImage = `${siteUrl}/og-image.png`;
 
 export default defineNuxtConfig({
   devtools: { enabled: true },
-  modules: ["@nuxtjs/tailwindcss"],
+  css: ["~/assets/css/main.css"],
+  // Same page for everyone (the date is re-checked in the browser), so cache it at the edge
+  // and rebuild it at most once an hour.
+  routeRules: {
+    "/": { isr: 3600 },
+  },
   app: {
     head: {
       htmlAttrs: { lang: "en-GB" },
@@ -48,11 +53,19 @@ export default defineNuxtConfig({
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "manifest", href: "/manifest.webmanifest" },
         { rel: "canonical", href: `${siteUrl}/` },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
+      ],
+      script: [
         {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@500;700&family=Fraunces:wght@900&display=swap",
+          type: "application/ld+json",
+          innerHTML: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Louth Bin",
+            alternateName: "louthb.in",
+            url: `${siteUrl}/`,
+            inLanguage: "en-GB",
+            description,
+          }),
         },
       ],
     },

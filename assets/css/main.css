@@ -1,0 +1,37 @@
+@import "@fontsource/fraunces/900.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/caveat/600.css";
+
+:root {
+  --ink: #21221f;
+  --blue: #2049bc;
+  --paper: #fffdf4;
+  --sun: #ffdf62;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e6e5dc;
+  color: var(--ink);
+  font: 500 16px/1.35 "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+svg {
+  display: block;
+}
