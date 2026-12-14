@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --ink: #21221f;
+  --blue: #2049bc;
+  --paper: #fffdf4;
+  --sun: #ffdf62;
+}
+
+body {
+  margin: 0;
+  background: #e6e5dc;
+  color: var(--ink);
+  font: 500 16px/1.35 "DM Sans", system-ui, sans-serif;
+}

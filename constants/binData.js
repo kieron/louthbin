@@ -154,4 +154,7 @@ const binData = [
   { date: "2027-03-30", name: "paper and card" }
 ];
 
+// Green waste subscription renewal deadline (from the Wednesday A green waste leaflet).
+export const greenWasteRenewBy = "2027-02-28";
+
 export default binData;
